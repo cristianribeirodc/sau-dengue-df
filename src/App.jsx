@@ -711,6 +711,114 @@ function RAModal({ ra, onClose }) {
 // 5. APLICAÇÃO PRINCIPAL — SAU-DENGUE DF
 // ============================================================================
 
+function ClimateHojeCards({ climateKpis }) {
+    const [ultimo, setUltimo] = useState(null);
+
+    useEffect(() => {
+        let ativo = true;
+        fetch('/clima_diario_a001.json', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((dados) => {
+                if (!ativo || !dados || !dados.por_ano) return;
+                const anos = (dados.anos_disponiveis || Object.keys(dados.por_ano).map(Number))
+                    .slice()
+                    .sort((a, b) => b - a);
+                for (const ano of anos) {
+                    const lista = dados.por_ano[String(ano)] || [];
+                    for (let i = lista.length - 1; i >= 0; i -= 1) {
+                        const row = lista[i];
+                        if (row && (row.tmin != null || row.tmax != null)) {
+                            setUltimo(row);
+                            return;
+                        }
+                    }
+                }
+            })
+            .catch(() => {});
+        return () => {
+            ativo = false;
+        };
+    }, []);
+
+    const fmtNum = (val, dec = 1) => {
+        if (val == null || val === '') return '—';
+        const n = typeof val === 'number' ? val : Number(String(val).replace(',', '.'));
+        if (Number.isNaN(n)) return String(val);
+        return n.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    };
+
+    const fmtData = (iso) => {
+        if (!iso || typeof iso !== 'string') return '';
+        const p = iso.split('-');
+        return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+    };
+
+    const dataLabel = ultimo ? fmtData(ultimo.d) : '';
+    const diaMes = dataLabel ? dataLabel.slice(0, 5) : '';
+    const fonteTag = ultimo ? (ultimo.src === 'inmet' ? 'INMET A001' : 'Open-Meteo • coords A001') : '';
+    const periodoTmin = climateKpis.tmin;
+    const periodoTmax = climateKpis.tmax;
+
+    return (
+        <div className="space-y-2">
+            {ultimo && (
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                    <span>
+                        Último dia registrado: <strong className="text-slate-700">{dataLabel}</strong> ({fonteTag})
+                    </span>
+                    <span>Subtítulos mostram a média ou o acumulado do período filtrado abaixo.</span>
+                </div>
+            )}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
+                    <p className="text-[11px] text-amber-800 font-medium">
+                        {ultimo ? `Tmín (${diaMes})` : 'Tmín média'}
+                    </p>
+                    <p className="text-xl font-bold text-amber-900">
+                        {ultimo ? `${fmtNum(ultimo.tmin, 1)} °C` : (periodoTmin != null ? `${fmtNum(periodoTmin, 1)} °C` : '—')}
+                    </p>
+                    {ultimo && periodoTmin != null && (
+                        <p className="text-[10px] text-amber-700 mt-0.5">Média período: {fmtNum(periodoTmin, 1)} °C</p>
+                    )}
+                </div>
+                <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
+                    <p className="text-[11px] text-slate-500 font-medium">
+                        {ultimo ? `Tmáx (${diaMes})` : 'Tmáx média'}
+                    </p>
+                    <p className="text-xl font-bold text-red-600">
+                        {ultimo ? `${fmtNum(ultimo.tmax, 1)} °C` : (periodoTmax != null ? `${fmtNum(periodoTmax, 1)} °C` : '—')}
+                    </p>
+                    {ultimo && periodoTmax != null && (
+                        <p className="text-[10px] text-slate-500 mt-0.5">Média período: {fmtNum(periodoTmax, 1)} °C</p>
+                    )}
+                </div>
+                <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
+                    <p className="text-[11px] text-slate-500 font-medium">
+                        {ultimo ? `Chuva (${diaMes})` : 'Chuva acumulada'}
+                    </p>
+                    <p className="text-xl font-bold text-sky-700">
+                        {ultimo ? `${fmtNum(ultimo.chuva ?? 0, 1)} mm` : `${climateKpis.chuva.toLocaleString('pt-BR')} mm`}
+                    </p>
+                    {ultimo && (
+                        <p className="text-[10px] text-slate-500 mt-0.5">Acum. período: {climateKpis.chuva.toLocaleString('pt-BR')} mm</p>
+                    )}
+                </div>
+                <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
+                    <p className="text-[11px] text-slate-500 font-medium">
+                        {ultimo ? `UR mín (${diaMes})` : 'UR mín média'}
+                    </p>
+                    <p className="text-xl font-bold text-slate-800">
+                        {ultimo ? `${fmtNum(ultimo.ur_min, 0)}%` : `${climateKpis.urMin}%`}
+                    </p>
+                    {ultimo && (
+                        <p className="text-[10px] text-slate-500 mt-0.5">Média período: {climateKpis.urMin}%</p>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState('alerta');
   const [modalRA, setModalRA] = useState(null);
@@ -1482,24 +1590,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="bg-amber-50/70 border border-amber-200 rounded-lg p-3">
-                <p className="text-[11px] text-amber-900 font-medium">Tmín média</p>
-                <p className="text-xl font-bold text-amber-800">{climateKpis.tmin} °C</p>
-              </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
-                <p className="text-[11px] text-slate-500 font-medium">Tmáx média</p>
-                <p className="text-xl font-bold text-red-600">{climateKpis.tmax} °C</p>
-              </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
-                <p className="text-[11px] text-slate-500 font-medium">Chuva acumulada</p>
-                <p className="text-xl font-bold text-sky-700">{climateKpis.chuva.toLocaleString('pt-BR')} mm</p>
-              </div>
-              <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
-                <p className="text-[11px] text-slate-500 font-medium">UR mín média</p>
-                <p className="text-xl font-bold text-slate-800">{climateKpis.urMin}%</p>
-              </div>
-            </div>
+            <ClimateHojeCards climateKpis={climateKpis} />
 
             <div className="border border-slate-200 rounded-xl p-4">
               <h3 className="text-xs font-bold text-slate-800 mb-2">Temperaturas (Tmáx, Tméd, Tmín)</h3>
