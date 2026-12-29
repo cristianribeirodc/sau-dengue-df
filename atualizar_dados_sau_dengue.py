@@ -2,19 +2,17 @@
 Pipeline Completo do SAU-Dengue DF (Sistema de Alerta Socioambiental da Dengue no DF)
 Autor: Cristian Ribeiro da Costa (Dissertacao UnB/PPGGEA 2026 e Artigo Hygeia)
 
-O que este script coleta e integra automaticamente (rotina semanal):
-1. IBEU-DF 2024 (PDAD-A 2024, IPEDF): todas as 35 RAs e suas 5 dimensoes (com peso em D2).
-2. Clima (2007-presente): serie diaria continua nas coordenadas da estacao INMET A001 (Brasilia)
-   via Open-Meteo Archive API:
-   - Exporta a serie diaria completa (2007-presente) em `clima_diario_a001.json` (compacto por ano)
-     para visualizacao diaria no painel web.
-   - Calcula anomalia da primavera (SON) para a janela pre-epidemica de 22 semanas.
-3. InfoDengue (DF - 5300108): serie semanal agregada (casos, incidencia, receptividade e Rt).
-4. SES-DF (2026+): localiza e baixa o Informativo Epidemiologico mais recente (ordenado por ano e SE)
-   e extrai: totais do DF (notificados, provaveis, confirmados, sinais de alarme), sorotipos RT-PCR
-   (incluindo DENV-3 com quebra de linha) e tabela das 7 Regioes de Saude.
-5. Motor de Alerta por RA: calcula o escore (0 a 100) e o nivel de alerta (VIGILANCIA, ATENCAO, ALTO)
-   para cada uma das 35 RAs e salva tudo em `dados_sau_dengue_df.json`.
+Modos de execucao:
+- --modo clima    (rotina diaria): atualiza serie climatica A001 (INMET oficial + Open-Meteo reserva),
+                  recalcula escores das 35 RAs e preserva os dados epidemiologicos mais recentes.
+- --modo completo (rotina semanal - quintas): atualiza clima + InfoDengue + PDF SES-DF + alertas.
+
+Fontes climaticas (estrategia hibrida para estacao INMET A001 - Brasilia):
+1. INMET API oficial (estacao automatica A001 - diaria e horaria recente + previsao 5300108).
+   Suporta token opcional via variavel de ambiente INMET_TOKEN ou argumento --inmet-token.
+2. Open-Meteo Archive (2007-presente) e Forecast (ultimos dias ate hoje) nas coordenadas exatas
+   da A001 (-15.7894, -47.9258) para preencher a serie historica continua e garantir contingencia
+   caso a API do INMET esteja instavel ou exija token.
 
 Dependencias:
     pip install requests pandas pdfplumber beautifulsoup4
@@ -24,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import unicodedata
 from datetime import date, timedelta
@@ -41,6 +40,7 @@ from bs4 import BeautifulSoup
 # ---------------------------------------------------------------------------
 LAT_A001 = -15.78944444
 LON_A001 = -47.92583332
+ESTACAO_INMET = "A001"
 IBGE_DF = "5300108"
 URL_SES_DF = "https://www.saude.df.gov.br/informes-dengue-chikungunya-zika-febre-amarela"
 
@@ -50,7 +50,7 @@ ARQUIVO_SAIDA = Path("dados_sau_dengue_df.json")
 ARQUIVO_CLIMA_DIARIO = Path("clima_diario_a001.json")
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; SAU-Dengue-DF/2.1; pesquisa academica UnB)"
+    "User-Agent": "Mozilla/5.0 (compatible; SAU-Dengue-DF/3.0; pesquisa academica UnB)"
 }
 
 
@@ -62,10 +62,14 @@ def normalizar_texto(texto: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def limpar_numero(val: str | None) -> float | None:
-    if not val:
+def limpar_numero(val: Any) -> float | None:
+    if val is None:
         return None
-    s = val.strip().replace("%", "")
+    if isinstance(val, (int, float)):
+        return None if pd.isna(val) else float(val)
+    s = str(val).strip().replace("%", "")
+    if not s or s.lower() in ("null", "none", "nan", "-"):
+        return None
     if "," in s and "." in s:
         s = s.replace(".", "").replace(",", ".")
     elif "," in s:
@@ -78,34 +82,267 @@ def limpar_numero(val: str | None) -> float | None:
         return None
 
 
-# ---------------------------------------------------------------------------
-# 1. CLIMA (COORDENADAS INMET A001 - BRASILIA) - RESUMO + SERIE DIARIA
-# ---------------------------------------------------------------------------
-def coletar_clima_open_meteo(data_inicio: str = "2007-01-01") -> tuple[dict[str, Any], dict[str, Any]]:
-    ontem = (date.today() - timedelta(days=2)).isoformat()
-    url = "https://archive-api.open-meteo.com/v1/archive"
-    params = {
-        "latitude": LAT_A001,
-        "longitude": LON_A001,
-        "start_date": data_inicio,
-        "end_date": ontem,
-        "daily": [
-            "temperature_2m_min",
-            "temperature_2m_mean",
-            "temperature_2m_max",
-            "precipitation_sum",
-            "relative_humidity_2m_min",
-            "relative_humidity_2m_mean",
-        ],
-        "timezone": "America/Sao_Paulo",
-    }
+def _primeiro_valido(*valores: float | None) -> float | None:
+    for v in valores:
+        if v is not None:
+            return v
+    return None
 
-    resp = requests.get(url, params=params, timeout=60)
+
+# ---------------------------------------------------------------------------
+# 1. CLIMA HIBRIDO: INMET A001 (OFICIAL) + OPEN-METEO (HISTORICO / RESERVA)
+# ---------------------------------------------------------------------------
+def _urls_inmet(endpoint: str, token: str | None) -> list[str]:
+    base = "https://apitempo.inmet.gov.br"
+    urls = []
+    if token:
+        urls.append(f"{base}/token/{endpoint}/{token}")
+    urls.append(f"{base}/{endpoint}")
+    return urls
+
+
+def coletar_inmet_diaria_a001(
+    data_inicio: str,
+    data_fim: str,
+    token: str | None = None,
+) -> pd.DataFrame:
+    """Consulta a serie diaria oficial da estacao INMET A001."""
+    endpoint = f"estacao/diaria/{data_inicio}/{data_fim}/{ESTACAO_INMET}"
+    for url in _urls_inmet(endpoint, token):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=30)
+            if resp.status_code != 200:
+                continue
+            dados = resp.json()
+            if not isinstance(dados, list) or not dados:
+                continue
+
+            linhas = []
+            for item in dados:
+                dt = item.get("DT_MEDICAO")
+                if not dt:
+                    continue
+                linhas.append({
+                    "time": pd.to_datetime(dt),
+                    "temperature_2m_min": limpar_numero(item.get("TEMP_MIN")),
+                    "temperature_2m_mean": limpar_numero(item.get("TEMP_MED")),
+                    "temperature_2m_max": limpar_numero(item.get("TEMP_MAX")),
+                    "precipitation_sum": limpar_numero(item.get("CHUVA")),
+                    "relative_humidity_2m_min": limpar_numero(item.get("UMID_MIN")),
+                    "relative_humidity_2m_mean": limpar_numero(item.get("UMID_MED")),
+                    "origem": "INMET_A001",
+                })
+            if linhas:
+                return pd.DataFrame(linhas)
+        except Exception:
+            continue
+    return pd.DataFrame()
+
+
+def coletar_inmet_horaria_recente_a001(
+    dias: int = 5,
+    token: str | None = None,
+) -> pd.DataFrame:
+    """Agrega dados horarios recentes da A001 (incluindo o dia atual) em resumo diario."""
+    fim = date.today()
+    inicio = fim - timedelta(days=dias)
+    endpoint = f"estacao/{inicio.isoformat()}/{fim.isoformat()}/{ESTACAO_INMET}"
+    for url in _urls_inmet(endpoint, token):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=30)
+            if resp.status_code != 200:
+                continue
+            dados = resp.json()
+            if not isinstance(dados, list) or not dados:
+                continue
+
+            bruto = []
+            for item in dados:
+                dt = item.get("DT_MEDICAO")
+                if not dt:
+                    continue
+                tins = limpar_numero(item.get("TEM_INS"))
+                uins = limpar_numero(item.get("UMD_INS"))
+                bruto.append({
+                    "dt": dt,
+                    "tmin": _primeiro_valido(limpar_numero(item.get("TEM_MIN")), tins),
+                    "tins": tins,
+                    "tmax": _primeiro_valido(limpar_numero(item.get("TEM_MAX")), tins),
+                    "chuva": limpar_numero(item.get("CHUVA")),
+                    "umin": _primeiro_valido(limpar_numero(item.get("UMD_MIN")), uins),
+                    "uins": uins,
+                })
+            if not bruto:
+                continue
+
+            df_h = pd.DataFrame(bruto)
+            agg = df_h.groupby("dt", as_index=False).agg(
+                temperature_2m_min=("tmin", "min"),
+                temperature_2m_mean=("tins", "mean"),
+                temperature_2m_max=("tmax", "max"),
+                precipitation_sum=("chuva", lambda s: s.sum(min_count=1)),
+                relative_humidity_2m_min=("umin", "min"),
+                relative_humidity_2m_mean=("uins", "mean"),
+            )
+            agg["time"] = pd.to_datetime(agg["dt"])
+            agg["origem"] = "INMET_A001"
+            return agg.drop(columns=["dt"])
+        except Exception:
+            continue
+    return pd.DataFrame()
+
+
+def coletar_previsao_inmet_df() -> dict[str, Any]:
+    """Coleta a previsao oficial do INMET para Brasilia (IBGE 5300108)."""
+    url = f"https://apiprevmet3.inmet.gov.br/previsao/{IBGE_DF}"
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=25)
+        resp.raise_for_status()
+        payload = resp.json()
+        datas = payload.get(IBGE_DF, {})
+        dias_fmt = []
+        for dt_str, turnos in list(datas.items())[:3]:
+            if not isinstance(turnos, dict):
+                continue
+            ref = turnos.get("manha") or turnos.get("tarde") or turnos.get("noite") or turnos
+            if not isinstance(ref, dict):
+                continue
+            dias_fmt.append({
+                "data": dt_str,
+                "temp_min_c": limpar_numero(ref.get("temp_min")),
+                "temp_max_c": limpar_numero(ref.get("temp_max")),
+                "umidade_min_pct": limpar_numero(ref.get("umidade_min")),
+                "umidade_max_pct": limpar_numero(ref.get("umidade_max")),
+                "resumo": ref.get("resumo"),
+            })
+        return {"fonte": "INMET apiprevmet3 (5300108)", "dias": dias_fmt}
+    except Exception:
+        return {}
+
+
+def coletar_open_meteo_base(data_inicio: str = "2007-01-01") -> pd.DataFrame:
+    """Coleta base continua Open-Meteo Archive + ultimos dias ate hoje via Forecast."""
+    fim_archive = (date.today() - timedelta(days=2)).isoformat()
+    variaveis = [
+        "temperature_2m_min",
+        "temperature_2m_mean",
+        "temperature_2m_max",
+        "precipitation_sum",
+        "relative_humidity_2m_min",
+        "relative_humidity_2m_mean",
+    ]
+
+    resp = requests.get(
+        "https://archive-api.open-meteo.com/v1/archive",
+        params={
+            "latitude": LAT_A001,
+            "longitude": LON_A001,
+            "start_date": data_inicio,
+            "end_date": fim_archive,
+            "daily": variaveis,
+            "timezone": "America/Sao_Paulo",
+        },
+        timeout=60,
+    )
     resp.raise_for_status()
     df = pd.DataFrame(resp.json()["daily"])
     df["time"] = pd.to_datetime(df["time"])
+    df["origem"] = "Open-Meteo"
+
+    # Completa os ultimos dias ate hoje (evita lacuna de 2-5 dias do ERA5)
+    try:
+        r_fc = requests.get(
+            "https://api.open-meteo.com/v1/forecast",
+            params={
+                "latitude": LAT_A001,
+                "longitude": LON_A001,
+                "past_days": 7,
+                "forecast_days": 1,
+                "daily": variaveis,
+                "timezone": "America/Sao_Paulo",
+            },
+            timeout=30,
+        )
+        r_fc.raise_for_status()
+        df_fc = pd.DataFrame(r_fc.json()["daily"])
+        df_fc["time"] = pd.to_datetime(df_fc["time"])
+        df_fc["origem"] = "Open-Meteo"
+        df = pd.concat([df, df_fc], ignore_index=True)
+        df = df.drop_duplicates(subset=["time"], keep="first").sort_values("time")
+    except Exception:
+        pass
+
+    return df.reset_index(drop=True)
+
+
+def mesclar_observacoes_inmet(df_base: pd.DataFrame, df_inmet: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Sobrepoe os registros oficiais da estacao INMET A001 sobre a base, preservando continuidade."""
+    if df_inmet.empty:
+        return df_base, 0
+
+    colunas_num = [
+        "temperature_2m_min",
+        "temperature_2m_mean",
+        "temperature_2m_max",
+        "precipitation_sum",
+        "relative_humidity_2m_min",
+        "relative_humidity_2m_mean",
+    ]
+    base = df_base.set_index("time").copy()
+    inmet = df_inmet.drop_duplicates(subset=["time"], keep="last").set_index("time")
+
+    dias_atualizados = 0
+    for dt, row in inmet.iterrows():
+        if all(pd.isna(row.get(c)) for c in colunas_num):
+            continue
+        if dt not in base.index:
+            base.loc[dt] = {c: row.get(c) for c in colunas_num} | {"origem": "INMET_A001"}
+            dias_atualizados += 1
+        else:
+            trocou = False
+            for c in colunas_num:
+                val = row.get(c)
+                if pd.notna(val):
+                    base.at[dt, c] = float(val)
+                    trocou = True
+            if trocou:
+                base.at[dt, "origem"] = "INMET_A001"
+                dias_atualizados += 1
+
+    return base.reset_index().sort_values("time").reset_index(drop=True), dias_atualizados
+
+
+def coletar_clima_hibrido(
+    data_inicio: str = "2007-01-01",
+    inmet_token: str | None = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    df = coletar_open_meteo_base(data_inicio=data_inicio)
+
+    # Tenta sobrepor o ano corrente (e ano anterior na virada de ano) com dados oficiais INMET A001
+    hoje = date.today()
+    inicio_inmet = date(hoje.year - 1 if hoje.month == 1 else hoje.year, 1, 1).isoformat()
+    df_inmet_diaria = coletar_inmet_diaria_a001(inicio_inmet, hoje.isoformat(), token=inmet_token)
+    df, n_diaria = mesclar_observacoes_inmet(df, df_inmet_diaria)
+
+    df_inmet_recente = coletar_inmet_horaria_recente_a001(dias=5, token=inmet_token)
+    df, n_recente = mesclar_observacoes_inmet(df, df_inmet_recente)
+
+    previsao_inmet = coletar_previsao_inmet_df()
+
     df["ano"] = df["time"].dt.year
     df["mes"] = df["time"].dt.month
+    dias_inmet_total = int((df["origem"] == "INMET_A001").sum())
+
+    if dias_inmet_total > 0:
+        fonte_texto = (
+            f"INMET A001 oficial ({dias_inmet_total} dias recentes) + "
+            "Open-Meteo ERA5/Archive (base historica 2007+ nas coordenadas A001)"
+        )
+    else:
+        fonte_texto = (
+            "Open-Meteo ERA5/Archive + Forecast (coordenadas INMET A001: -15.7894, -47.9258; "
+            "contingencia automatica por indisponibilidade/token da API INMET)"
+        )
 
     son = df[df["mes"].isin([9, 10, 11])].groupby("ano").agg(
         tmin_media=("temperature_2m_min", "mean"),
@@ -121,7 +358,6 @@ def coletar_clima_open_meteo(data_inicio: str = "2007-01-01") -> tuple[dict[str,
     anomalia_ur_son = float(ultimo_son["ur_min_media"] - base["ur_min_media"].mean())
     ultimos_28d = df.tail(28)
 
-    # Agrupa a serie diaria por ano para leitura rapida no navegador
     por_ano: dict[str, list[dict[str, Any]]] = {}
     for ano, grupo in df.groupby("ano"):
         registros_ano = []
@@ -135,22 +371,31 @@ def coletar_clima_open_meteo(data_inicio: str = "2007-01-01") -> tuple[dict[str,
                 "chuva": round(float(row.precipitation_sum), 1) if pd.notna(row.precipitation_sum) else 0.0,
                 "ur_min": round(float(row.relative_humidity_2m_min), 1) if pd.notna(row.relative_humidity_2m_min) else None,
                 "ur_med": round(float(row.relative_humidity_2m_mean), 1) if pd.notna(row.relative_humidity_2m_mean) else None,
+                "src": "inmet" if row.origem == "INMET_A001" else "open-meteo",
             })
         por_ano[str(int(ano))] = registros_ano
 
     clima_diario_payload = {
-        "fonte": "Open-Meteo ERA5/Archive (coordenadas INMET A001: -15.7894, -47.9258)",
-        "atualizado_em": date.today().isoformat(),
+        "fonte": fonte_texto,
+        "atualizado_em": hoje.isoformat(),
         "periodo": f"{df['time'].min().date().isoformat()} a {df['time'].max().date().isoformat()}",
         "total_dias": int(len(df)),
+        "dias_inmet_oficial": dias_inmet_total,
         "anos_disponiveis": sorted([int(a) for a in por_ano.keys()], reverse=True),
         "por_ano": por_ano,
     }
 
     clima_resumo = {
-        "fonte": "Open-Meteo ERA5/Archive (coordenadas INMET A001: -15.7894, -47.9258)",
+        "fonte": fonte_texto,
         "periodo": f"{df['time'].min().date().isoformat()} a {df['time'].max().date().isoformat()}",
         "arquivo_serie_diaria": ARQUIVO_CLIMA_DIARIO.name,
+        "inmet_status": {
+            "estacao": ESTACAO_INMET,
+            "dias_diaria_integrados": n_diaria,
+            "dias_horaria_integrados": n_recente,
+            "dias_inmet_total": dias_inmet_total,
+        },
+        "previsao_inmet_df": previsao_inmet,
         "primavera_mais_recente": {
             "ano": int(ultimo_son["ano"]),
             "tmin_media_c": round(float(ultimo_son["tmin_media"]), 2),
@@ -387,114 +632,4 @@ def calcular_alerta_por_ra(
         inc_reg = float(reg_info.get("incidencia_100k", 0.0))
         pts_epidemio = min(10.0, (inc_reg / 300.0) * 10.0)
 
-        escore = round(min(100.0, pts_clima + pts_sorotipo + pts_socio + pts_epidemio), 1)
-
-        if escore >= 70:
-            nivel = "ALTO"
-        elif escore >= 50:
-            nivel = "ATENCAO"
-        else:
-            nivel = "VIGILANCIA"
-
-        resultados.append({
-            "codigo": item["codigo"],
-            "ra": item["ra"],
-            "regiao_saude": item["regiao_saude"],
-            "ibeu_2024_geral": item["ibeu_geral"],
-            "ibeu_2024_d2_ambientais": item["d2_ambientais"],
-            "incidencia_regiao_saude_2026_100k": inc_reg,
-            "escore_alerta": escore,
-            "nivel_alerta": nivel,
-        })
-
-    resultados.sort(key=lambda x: x["escore_alerta"], reverse=True)
-    return resultados
-
-
-# ---------------------------------------------------------------------------
-# EXECUCAO PRINCIPAL
-# ---------------------------------------------------------------------------
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Pipeline completo SAU-Dengue DF (com serie diaria A001)")
-    parser.add_argument("--pdf", type=str, default=None, help="Caminho opcional de PDF local da SES-DF.")
-    parser.add_argument(
-        "--out-dir",
-        type=str,
-        default=".",
-        help="Pasta de destino para salvar os JSONs (ex: public/ no projeto React/Vite).",
-    )
-    args = parser.parse_args()
-
-    out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    arquivo_saida = out_dir / ARQUIVO_SAIDA.name
-    arquivo_clima_diario = out_dir / ARQUIVO_CLIMA_DIARIO.name
-
-    print("1/4 Carregando IBEU-DF 2024 (35 RAs)...")
-    ibeu_dados = json.loads(ARQUIVO_IBEU.read_text(encoding="utf-8"))
-
-    print("2/4 Coletando serie climatica diaria 2007-presente (coordenadas INMET A001)...")
-    clima, clima_diario = coletar_clima_open_meteo(data_inicio="2007-01-01")
-    arquivo_clima_diario.write_text(
-        json.dumps(clima_diario, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
-    print(f"   Serie diaria salva em: {arquivo_clima_diario.resolve()} ({clima_diario['total_dias']} dias)")
-
-    print("3/4 Coletando serie semanal do InfoDengue (DF - 5300108)...")
-    try:
-        infodengue = coletar_infodengue_df(ano_inicio=2010)
-    except Exception as erro:
-        print(f"   Aviso: falha ao consultar InfoDengue ({erro}).")
-        infodengue = []
-
-    print("4/4 Buscando e lendo Informativo Epidemiologico mais recente da SES-DF (2026+)...")
-    ses_dados: dict[str, Any] = {}
-    try:
-        if args.pdf:
-            caminho_pdf = Path(args.pdf)
-            print(f"   Usando PDF local: {caminho_pdf}")
-            ses_dados = extrair_dados_pdf_ses_df(caminho_pdf)
-        else:
-            url_pdf = localizar_ultimo_pdf_ses_df()
-            if url_pdf:
-                print(f"   PDF localizado: {url_pdf}")
-                caminho_pdf = baixar_pdf(url_pdf)
-                ses_dados = extrair_dados_pdf_ses_df(caminho_pdf)
-            else:
-                print("   Aviso: nenhum Informativo encontrado automaticamente.")
-    except Exception as erro:
-        print(f"   Aviso: falha na leitura da SES-DF ({erro}).")
-
-    if ses_dados:
-        print(
-            f"   Extraido: SE {ses_dados.get('semana_epidemiologica')}/{ses_dados.get('ano')} | "
-            f"Provaveis DF: {ses_dados.get('totais_df', {}).get('provaveis')} | "
-            f"Sorotipos: {ses_dados.get('sorotipos_rtpcr')} | "
-            f"Regioes de Saude: {len(ses_dados.get('regioes_saude', {}))}"
-        )
-
-    alertas_ra = calcular_alerta_por_ra(ibeu_dados, clima, ses_dados)
-
-    saida = {
-        "atualizado_em": date.today().isoformat(),
-        "ibeu_versao": ibeu_dados["metadados"],
-        "clima_a001": clima,
-        "ses_df_atual": ses_dados,
-        "infodengue_ultimas_52_se": infodengue[-52:] if infodengue else [],
-        "alertas_por_ra": alertas_ra,
-    }
-
-    arquivo_saida.write_text(json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\nConcluido! Arquivo principal salvo em: {arquivo_saida.resolve()}")
-    print("Top 5 RAs em maior nivel de alerta:")
-    for r in alertas_ra[:5]:
-        print(
-            f"  - {r['ra']} ({r['regiao_saude']}): escore {r['escore_alerta']} "
-            f"[{r['nivel_alerta']}] | D2={r['ibeu_2024_d2_ambientais']} | "
-            f"Inc. Regiao 2026={r['incidencia_regiao_saude_2026_100k']}"
-        )
-
-
-if __name__ == "__main__":
-    main()
+        escore = round(min(100.0, pts_clima + pts_sorotipo + pts_socio + pts_epidemio),
