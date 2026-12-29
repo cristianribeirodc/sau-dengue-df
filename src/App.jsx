@@ -819,6 +819,175 @@ function ClimateHojeCards({ climateKpis }) {
     );
 }
 
+function VigilanciaRAFilter() {
+    const [payload, setPayload] = useState(null);
+    const [selectedCode, setSelectedCode] = useState('DF');
+
+    useEffect(() => {
+        let ativo = true;
+        fetch('/dados_sau_dengue_df.json', { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((dados) => {
+                if (!ativo || !dados) return;
+                setPayload(dados);
+            })
+            .catch(() => {});
+        return () => {
+            ativo = false;
+        };
+    }, []);
+
+    const alertas = (payload && Array.isArray(payload.alertas_por_ra)) ? payload.alertas_por_ra : [];
+    const regioesMap = (payload && payload.ses_df_atual && payload.ses_df_atual.regioes_saude) ? payload.ses_df_atual.regioes_saude : {};
+    const seAtual = payload && payload.ses_df_atual ? payload.ses_df_atual.semana_epidemiologica : null;
+    const anoAtual = payload && payload.ses_df_atual ? payload.ses_df_atual.ano : null;
+
+    const rasOrdenadas = alertas.slice().sort((a, b) => String(a.ra || '').localeCompare(String(b.ra || ''), 'pt-BR'));
+    const rankingByCodigo = {};
+    alertas
+        .slice()
+        .sort((a, b) => (Number(b.escore_alerta) || 0) - (Number(a.escore_alerta) || 0))
+        .forEach((item, idx) => {
+            rankingByCodigo[String(item.codigo)] = idx + 1;
+        });
+
+    const selectedRA = selectedCode === 'DF'
+        ? null
+        : (alertas.find((r) => String(r.codigo) === String(selectedCode)) || null);
+
+    const regInfo = selectedRA ? (regioesMap[selectedRA.regiao_saude] || null) : null;
+
+    const regioesLista = Object.entries(regioesMap)
+        .map(([nome, info]) => ({
+            nome,
+            casos: Number(info && info.casos_provaveis) || 0,
+            inc: Number(info && info.incidencia_100k) || 0,
+        }))
+        .sort((a, b) => b.inc - a.inc);
+    const maxInc = regioesLista.reduce((acc, item) => Math.max(acc, item.inc), 1);
+
+    const fmtNum = (val, dec = 1) => {
+        if (val == null || Number.isNaN(Number(val))) return '—';
+        return Number(val).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    };
+
+    const nivelStyle = (nivel) => {
+        if (nivel === 'ALTO') return 'bg-red-100 text-red-700 border-red-200';
+        if (nivel === 'ATENCAO') return 'bg-amber-100 text-amber-800 border-amber-200';
+        return 'bg-emerald-100 text-emerald-700 border-emerald-200';
+    };
+
+    const nivelLabel = (nivel) => {
+        if (nivel === 'ALTO') return 'Alerta Alto';
+        if (nivel === 'ATENCAO') return 'Atenção';
+        return 'Vigilância';
+    };
+
+    return (
+        <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h3 className="text-sm font-bold text-slate-800">Recorte territorial da vigilância</h3>
+                    <p className="text-xs text-slate-500">
+                        Compare o Distrito Federal inteiro ou destaque o contexto de uma RA e sua Região de Saúde
+                        {seAtual && anoAtual ? ` (SE ${String(seAtual).padStart(2, '0')}/${anoAtual}).` : '.'}
+                    </p>
+                </div>
+                <div className="flex items-center gap-2">
+                    <label htmlFor="filtro-ra-vigilancia" className="text-xs font-medium text-slate-600 whitespace-nowrap">
+                        Filtrar por:
+                    </label>
+                    <select
+                        id="filtro-ra-vigilancia"
+                        value={selectedCode}
+                        onChange={(e) => setSelectedCode(e.target.value)}
+                        className="text-xs font-medium bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 min-w-[220px]"
+                    >
+                        <option value="DF">Distrito Federal (Todas as 35 RAs)</option>
+                        {rasOrdenadas.map((r) => (
+                            <option key={String(r.codigo)} value={String(r.codigo)}>
+                                {r.ra} ({r.regiao_saude})
+                            </option>
+                        ))}
+                    </select>
+                </div>
+            </div>
+
+            {selectedRA && (
+                <div className="space-y-3 pt-2 border-t border-slate-100">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
+                            <p className="text-[11px] text-slate-500 font-medium">Região de Saúde</p>
+                            <p className="text-base font-bold text-slate-900 mt-0.5">{selectedRA.regiao_saude}</p>
+                            <p className="text-[10px] text-slate-500 mt-0.5">
+                                {regInfo
+                                    ? `${fmtNum(regInfo.incidencia_100k, 1)}/100k • ${fmtNum(regInfo.casos_provaveis, 0)} casos prováveis`
+                                    : `${fmtNum(selectedRA.incidencia_regiao_saude_2026_100k, 1)}/100k`}
+                            </p>
+                        </div>
+                        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
+                            <p className="text-[11px] text-slate-500 font-medium">Escore de Alerta</p>
+                            <div className="flex items-center gap-2 mt-0.5">
+                                <span className="text-xl font-bold text-slate-900">{fmtNum(selectedRA.escore_alerta, 1)}</span>
+                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${nivelStyle(selectedRA.nivel_alerta)}`}>
+                                    {nivelLabel(selectedRA.nivel_alerta)}
+                                </span>
+                            </div>
+                        </div>
+                        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
+                            <p className="text-[11px] text-slate-500 font-medium">IBEU-DF 2024 (D2 Ambiental)</p>
+                            <p className="text-xl font-bold text-slate-900">{fmtNum(selectedRA.ibeu_2024_d2_ambientais, 3)}</p>
+                            <p className="text-[10px] text-slate-500 mt-0.5">Geral: {fmtNum(selectedRA.ibeu_2024_geral, 3)}</p>
+                        </div>
+                        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3">
+                            <p className="text-[11px] text-slate-500 font-medium">Ranking no DF</p>
+                            <p className="text-xl font-bold text-slate-900">
+                                {rankingByCodigo[String(selectedRA.codigo)] || '—'}º
+                                <span className="text-xs font-medium text-slate-500"> / {alertas.length} RAs</span>
+                            </p>
+                            <p className="text-[10px] text-slate-500 mt-0.5">Ordenado por escore de alerta</p>
+                        </div>
+                    </div>
+
+                    {regioesLista.length > 0 && (
+                        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1.5">
+                            <p className="text-[11px] font-semibold text-slate-700">
+                                Destaque entre as 7 Regiões de Saúde — Incidência /100k hab. (SES-DF)
+                            </p>
+                            <div className="space-y-1.5">
+                                {regioesLista.map((reg) => {
+                                    const ativa = reg.nome === selectedRA.regiao_saude;
+                                    const largura = Math.max(4, Math.round((reg.inc / maxInc) * 100));
+                                    return (
+                                        <div key={reg.nome} className="grid grid-cols-[110px_1fr_72px] items-center gap-2 text-[11px]">
+                                            <span className={ativa ? 'font-bold text-slate-900' : 'text-slate-400'}>
+                                                {reg.nome}
+                                            </span>
+                                            <div className="h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                                                <div
+                                                    className={`h-full rounded-full transition-all ${ativa ? 'bg-red-600' : 'bg-slate-300'}`}
+                                                    style={{ width: `${largura}%` }}
+                                                />
+                                            </div>
+                                            <span className={`text-right tabular-nums ${ativa ? 'font-bold text-slate-900' : 'text-slate-400'}`}>
+                                                {fmtNum(reg.inc, 1)}
+                                            </span>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
+
+                    <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                        <strong>Nota metodológica:</strong> a curva semanal, a projeção de +12 SE e os sorotipos RT-PCR abaixo permanecem agregados para o <strong>Distrito Federal inteiro</strong>, pois o InfoDengue utiliza código IBGE único (5300108) e o Informativo da SES-DF divulga tabelas apenas por Região de Saúde.
+                    </p>
+                </div>
+            )}
+        </div>
+    );
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState('alerta');
   const [modalRA, setModalRA] = useState(null);
@@ -1695,7 +1864,9 @@ export default function App() {
            ================================================================ */}
         {activeTab === 'vigilancia' && (
           <section className="space-y-4">
-            <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+            <div className="space-y-4">
+<VigilanciaRAFilter />
+<div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">
@@ -1818,6 +1989,7 @@ export default function App() {
                 </div>
               )}
             </div>
+</div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div className="bg-white border border-slate-200 rounded-xl p-5">
