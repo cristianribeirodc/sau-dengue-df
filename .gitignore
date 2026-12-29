@@ -1,5 +1,5 @@
 ﻿node_modules/
 dist/
 boletins_ses_df/
-dados_sau_dengue_df.json
+/dados_sau_dengue_df.json
 .DS_Store

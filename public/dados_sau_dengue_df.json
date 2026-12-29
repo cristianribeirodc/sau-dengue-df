@@ -1,0 +1,1041 @@
+{
+  "atualizado_em": "2026-12-29",
+  "ibeu_versao": {
+    "fonte": "DEPAT/IPEDF Codeplan (junho de 2026)",
+    "base": "PDAD-A 2024",
+    "cobertura": "35 Regioes Administrativas do Distrito Federal",
+    "nota": "Inclui Arapoanga (RA XXXIV) e Agua Quente (RA XXXV). Nao comparar diretamente com IBEU-PMB."
+  },
+  "clima_a001": {
+    "fonte": "Open-Meteo ERA5/Archive (coordenadas INMET A001: -15.7894, -47.9258)",
+    "periodo": "2007-01-01 a 2026-12-27",
+    "arquivo_serie_diaria": "clima_diario_a001.json",
+    "primavera_mais_recente": {
+      "ano": 2026,
+      "tmin_media_c": 19.23,
+      "tmax_media_c": 28.46,
+      "ur_min_media_pct": 43.76,
+      "chuva_total_mm": 507.3,
+      "anomalia_tmin_c": 0.91,
+      "anomalia_ur_min_pp": 3.48
+    },
+    "ultimos_28_dias": {
+      "tmin_media_c": 19.76,
+      "tmax_media_c": 28.68,
+      "ur_media_pct": 69.68,
+      "chuva_acumulada_mm": 100.2
+    },
+    "serie_primavera_son": [
+      {
+        "ano": 2007,
+        "tmin_media": 18.47,
+        "tmax_media": 29.28,
+        "ur_min_media": 31.77,
+        "chuva_total": 186.3
+      },
+      {
+        "ano": 2008,
+        "tmin_media": 18.41,
+        "tmax_media": 28.89,
+        "ur_min_media": 35.54,
+        "chuva_total": 279.1
+      },
+      {
+        "ano": 2009,
+        "tmin_media": 18.18,
+        "tmax_media": 27.01,
+        "ur_min_media": 50.15,
+        "chuva_total": 477.0
+      },
+      {
+        "ano": 2010,
+        "tmin_media": 18.04,
+        "tmax_media": 27.86,
+        "ur_min_media": 43.2,
+        "chuva_total": 441.9
+      },
+      {
+        "ano": 2011,
+        "tmin_media": 17.07,
+        "tmax_media": 26.34,
+        "ur_min_media": 46.96,
+        "chuva_total": 497.6
+      },
+      {
+        "ano": 2012,
+        "tmin_media": 18.16,
+        "tmax_media": 28.08,
+        "ur_min_media": 40.51,
+        "chuva_total": 406.0
+      },
+      {
+        "ano": 2013,
+        "tmin_media": 17.76,
+        "tmax_media": 27.39,
+        "ur_min_media": 42.99,
+        "chuva_total": 355.4
+      },
+      {
+        "ano": 2014,
+        "tmin_media": 18.51,
+        "tmax_media": 28.59,
+        "ur_min_media": 37.86,
+        "chuva_total": 331.1
+      },
+      {
+        "ano": 2015,
+        "tmin_media": 19.46,
+        "tmax_media": 30.25,
+        "ur_min_media": 34.62,
+        "chuva_total": 317.3
+      },
+      {
+        "ano": 2016,
+        "tmin_media": 18.71,
+        "tmax_media": 28.22,
+        "ur_min_media": 43.0,
+        "chuva_total": 420.8
+      },
+      {
+        "ano": 2017,
+        "tmin_media": 17.76,
+        "tmax_media": 27.72,
+        "ur_min_media": 37.89,
+        "chuva_total": 287.8
+      },
+      {
+        "ano": 2018,
+        "tmin_media": 18.35,
+        "tmax_media": 27.11,
+        "ur_min_media": 46.35,
+        "chuva_total": 376.3
+      },
+      {
+        "ano": 2019,
+        "tmin_media": 19.13,
+        "tmax_media": 29.46,
+        "ur_min_media": 33.64,
+        "chuva_total": 144.0
+      },
+      {
+        "ano": 2020,
+        "tmin_media": 18.1,
+        "tmax_media": 27.75,
+        "ur_min_media": 40.46,
+        "chuva_total": 279.0
+      },
+      {
+        "ano": 2021,
+        "tmin_media": 18.44,
+        "tmax_media": 28.02,
+        "ur_min_media": 42.2,
+        "chuva_total": 343.8
+      },
+      {
+        "ano": 2022,
+        "tmin_media": 17.4,
+        "tmax_media": 27.59,
+        "ur_min_media": 41.05,
+        "chuva_total": 327.5
+      },
+      {
+        "ano": 2023,
+        "tmin_media": 19.4,
+        "tmax_media": 29.96,
+        "ur_min_media": 36.64,
+        "chuva_total": 215.7
+      },
+      {
+        "ano": 2024,
+        "tmin_media": 18.66,
+        "tmax_media": 28.31,
+        "ur_min_media": 41.56,
+        "chuva_total": 374.9
+      },
+      {
+        "ano": 2025,
+        "tmin_media": 18.45,
+        "tmax_media": 28.21,
+        "ur_min_media": 36.87,
+        "chuva_total": 235.4
+      },
+      {
+        "ano": 2026,
+        "tmin_media": 19.23,
+        "tmax_media": 28.46,
+        "ur_min_media": 43.76,
+        "chuva_total": 507.3
+      }
+    ]
+  },
+  "ses_df_atual": {
+    "arquivo_pdf": "boletins_ses_df\\informativo_epidemiologico_se48_2026-pdf.pdf",
+    "semana_epidemiologica": 48,
+    "ano": 2026,
+    "totais_df": {
+      "notificados": 14130,
+      "provaveis": 4946,
+      "confirmados": 239,
+      "sinais_alarme": 15,
+      "graves": null,
+      "obitos": null
+    },
+    "sorotipos_rtpcr": {
+      "DENV-1": 2,
+      "DENV-2": 40,
+      "DENV-3": 111
+    },
+    "regioes_saude": {
+      "SUL": {
+        "casos_provaveis": 544.0,
+        "incidencia_100k": 194.4
+      },
+      "LESTE": {
+        "casos_provaveis": 717.0,
+        "incidencia_100k": 193.6
+      },
+      "OESTE": {
+        "casos_provaveis": 685.0,
+        "incidencia_100k": 161.6
+      },
+      "NORTE": {
+        "casos_provaveis": 713.0,
+        "incidencia_100k": 161.0
+      },
+      "SUDOESTE": {
+        "casos_provaveis": 1.235,
+        "incidencia_100k": 134.6
+      },
+      "CENTRO-SUL": {
+        "casos_provaveis": 342.0,
+        "incidencia_100k": 89.8
+      },
+      "CENTRAL": {
+        "casos_provaveis": 249.0,
+        "incidencia_100k": 69.3
+      }
+    }
+  },
+  "infodengue_ultimas_52_se": [
+    {
+      "se": 202552,
+      "casos_notificados": 258,
+      "casos_estimados": 258.0,
+      "incidencia_100k": 8.83,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 0.8
+    },
+    {
+      "se": 202553,
+      "casos_notificados": 305,
+      "casos_estimados": 305.0,
+      "incidencia_100k": 10.43,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.03
+    },
+    {
+      "se": 202601,
+      "casos_notificados": 336,
+      "casos_estimados": 336.0,
+      "incidencia_100k": 11.49,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.18
+    },
+    {
+      "se": 202602,
+      "casos_notificados": 274,
+      "casos_estimados": 274.0,
+      "incidencia_100k": 9.37,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 0.92
+    },
+    {
+      "se": 202603,
+      "casos_notificados": 246,
+      "casos_estimados": 246.0,
+      "incidencia_100k": 8.41,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 0.81
+    },
+    {
+      "se": 202604,
+      "casos_notificados": 272,
+      "casos_estimados": 272.0,
+      "incidencia_100k": 9.3,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 0.96
+    },
+    {
+      "se": 202605,
+      "casos_notificados": 362,
+      "casos_estimados": 362.0,
+      "incidencia_100k": 12.38,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.34
+    },
+    {
+      "se": 202606,
+      "casos_notificados": 339,
+      "casos_estimados": 339.0,
+      "incidencia_100k": 11.6,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.17
+    },
+    {
+      "se": 202607,
+      "casos_notificados": 373,
+      "casos_estimados": 373.0,
+      "incidencia_100k": 12.76,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.14
+    },
+    {
+      "se": 202608,
+      "casos_notificados": 329,
+      "casos_estimados": 329.0,
+      "incidencia_100k": 11.25,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 0.95
+    },
+    {
+      "se": 202609,
+      "casos_notificados": 459,
+      "casos_estimados": 459.0,
+      "incidencia_100k": 15.7,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.29
+    },
+    {
+      "se": 202610,
+      "casos_notificados": 365,
+      "casos_estimados": 365.0,
+      "incidencia_100k": 12.49,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 0.98
+    },
+    {
+      "se": 202611,
+      "casos_notificados": 360,
+      "casos_estimados": 360.0,
+      "incidencia_100k": 12.31,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 0.92
+    },
+    {
+      "se": 202612,
+      "casos_notificados": 390,
+      "casos_estimados": 390.0,
+      "incidencia_100k": 13.34,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.01
+    },
+    {
+      "se": 202613,
+      "casos_notificados": 381,
+      "casos_estimados": 381.0,
+      "incidencia_100k": 13.03,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.02
+    },
+    {
+      "se": 202614,
+      "casos_notificados": 439,
+      "casos_estimados": 439.0,
+      "incidencia_100k": 15.02,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.15
+    },
+    {
+      "se": 202615,
+      "casos_notificados": 461,
+      "casos_estimados": 461.0,
+      "incidencia_100k": 15.77,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.16
+    },
+    {
+      "se": 202616,
+      "casos_notificados": 398,
+      "casos_estimados": 398.0,
+      "incidencia_100k": 13.61,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.94
+    },
+    {
+      "se": 202617,
+      "casos_notificados": 403,
+      "casos_estimados": 403.0,
+      "incidencia_100k": 13.79,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.94
+    },
+    {
+      "se": 202618,
+      "casos_notificados": 427,
+      "casos_estimados": 427.0,
+      "incidencia_100k": 14.61,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.03
+    },
+    {
+      "se": 202619,
+      "casos_notificados": 430,
+      "casos_estimados": 430.0,
+      "incidencia_100k": 14.71,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.05
+    },
+    {
+      "se": 202620,
+      "casos_notificados": 411,
+      "casos_estimados": 411.0,
+      "incidencia_100k": 14.06,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.98
+    },
+    {
+      "se": 202621,
+      "casos_notificados": 357,
+      "casos_estimados": 357.0,
+      "incidencia_100k": 12.21,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.86
+    },
+    {
+      "se": 202622,
+      "casos_notificados": 331,
+      "casos_estimados": 331.0,
+      "incidencia_100k": 11.32,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.83
+    },
+    {
+      "se": 202623,
+      "casos_notificados": 335,
+      "casos_estimados": 335.0,
+      "incidencia_100k": 11.46,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.92
+    },
+    {
+      "se": 202624,
+      "casos_notificados": 390,
+      "casos_estimados": 390.0,
+      "incidencia_100k": 13.34,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.13
+    },
+    {
+      "se": 202625,
+      "casos_notificados": 329,
+      "casos_estimados": 329.0,
+      "incidencia_100k": 11.25,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.95
+    },
+    {
+      "se": 202626,
+      "casos_notificados": 299,
+      "casos_estimados": 299.0,
+      "incidencia_100k": 10.23,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.85
+    },
+    {
+      "se": 202627,
+      "casos_notificados": 280,
+      "casos_estimados": 280.0,
+      "incidencia_100k": 9.58,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.84
+    },
+    {
+      "se": 202628,
+      "casos_notificados": 232,
+      "casos_estimados": 232.0,
+      "incidencia_100k": 7.94,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.77
+    },
+    {
+      "se": 202629,
+      "casos_notificados": 224,
+      "casos_estimados": 224.0,
+      "incidencia_100k": 7.66,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.82
+    },
+    {
+      "se": 202630,
+      "casos_notificados": 197,
+      "casos_estimados": 197.0,
+      "incidencia_100k": 6.74,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.81
+    },
+    {
+      "se": 202631,
+      "casos_notificados": 236,
+      "casos_estimados": 236.0,
+      "incidencia_100k": 8.07,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.06
+    },
+    {
+      "se": 202632,
+      "casos_notificados": 231,
+      "casos_estimados": 231.0,
+      "incidencia_100k": 7.9,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.07
+    },
+    {
+      "se": 202633,
+      "casos_notificados": 282,
+      "casos_estimados": 282.0,
+      "incidencia_100k": 9.65,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.25
+    },
+    {
+      "se": 202634,
+      "casos_notificados": 244,
+      "casos_estimados": 244.0,
+      "incidencia_100k": 8.35,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.01
+    },
+    {
+      "se": 202635,
+      "casos_notificados": 265,
+      "casos_estimados": 265.0,
+      "incidencia_100k": 9.06,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.04
+    },
+    {
+      "se": 202636,
+      "casos_notificados": 229,
+      "casos_estimados": 229.0,
+      "incidencia_100k": 7.83,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.9
+    },
+    {
+      "se": 202637,
+      "casos_notificados": 261,
+      "casos_estimados": 261.0,
+      "incidencia_100k": 8.93,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.04
+    },
+    {
+      "se": 202638,
+      "casos_notificados": 202,
+      "casos_estimados": 202.0,
+      "incidencia_100k": 6.91,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 0.83
+    },
+    {
+      "se": 202639,
+      "casos_notificados": 250,
+      "casos_estimados": 250.0,
+      "incidencia_100k": 8.55,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.05
+    },
+    {
+      "se": 202640,
+      "casos_notificados": 238,
+      "casos_estimados": 238.0,
+      "incidencia_100k": 8.14,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.03
+    },
+    {
+      "se": 202641,
+      "casos_notificados": 269,
+      "casos_estimados": 269.0,
+      "incidencia_100k": 9.2,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.14
+    },
+    {
+      "se": 202642,
+      "casos_notificados": 279,
+      "casos_estimados": 280.0,
+      "incidencia_100k": 9.58,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.13
+    },
+    {
+      "se": 202643,
+      "casos_notificados": 284,
+      "casos_estimados": 286.0,
+      "incidencia_100k": 9.78,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 1,
+      "rt": 1.09
+    },
+    {
+      "se": 202644,
+      "casos_notificados": 372,
+      "casos_estimados": 376.0,
+      "incidencia_100k": 12.86,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 1,
+      "rt": 1.34
+    },
+    {
+      "se": 202645,
+      "casos_notificados": 322,
+      "casos_estimados": 329.0,
+      "incidencia_100k": 11.25,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.07
+    },
+    {
+      "se": 202646,
+      "casos_notificados": 400,
+      "casos_estimados": 412.0,
+      "incidencia_100k": 14.09,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.22
+    },
+    {
+      "se": 202647,
+      "casos_notificados": 379,
+      "casos_estimados": 398.0,
+      "incidencia_100k": 13.61,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.11
+    },
+    {
+      "se": 202648,
+      "casos_notificados": 533,
+      "casos_estimados": 563.0,
+      "incidencia_100k": 19.26,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.44
+    },
+    {
+      "se": 202649,
+      "casos_notificados": 532,
+      "casos_estimados": 588.0,
+      "incidencia_100k": 20.11,
+      "nivel_alerta_infodengue": 2,
+      "receptividade_climatica": 1,
+      "rt": 1.32
+    },
+    {
+      "se": 202650,
+      "casos_notificados": 295,
+      "casos_estimados": 619.5,
+      "incidencia_100k": 21.19,
+      "nivel_alerta_infodengue": 3,
+      "receptividade_climatica": 1,
+      "rt": 1.19
+    }
+  ],
+  "alertas_por_ra": [
+    {
+      "codigo": 35,
+      "ra": "Água Quente",
+      "regiao_saude": "SUDOESTE",
+      "ibeu_2024_geral": 0.317,
+      "ibeu_2024_d2_ambientais": 0.055,
+      "incidencia_regiao_saude_2026_100k": 134.6,
+      "escore_alerta": 75.5,
+      "nivel_alerta": "ALTO"
+    },
+    {
+      "codigo": 32,
+      "ra": "Sol Nascente / Pôr do Sol",
+      "regiao_saude": "OESTE",
+      "ibeu_2024_geral": 0.504,
+      "ibeu_2024_d2_ambientais": 0.193,
+      "incidencia_regiao_saude_2026_100k": 161.6,
+      "escore_alerta": 70.9,
+      "nivel_alerta": "ALTO"
+    },
+    {
+      "codigo": 25,
+      "ra": "SCIA / Estrutural",
+      "regiao_saude": "CENTRO-SUL",
+      "ibeu_2024_geral": 0.408,
+      "ibeu_2024_d2_ambientais": 0.225,
+      "incidencia_regiao_saude_2026_100k": 89.8,
+      "escore_alerta": 69.0,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 34,
+      "ra": "Arapoanga",
+      "regiao_saude": "NORTE",
+      "ibeu_2024_geral": 0.488,
+      "ibeu_2024_d2_ambientais": 0.416,
+      "incidencia_regiao_saude_2026_100k": 161.0,
+      "escore_alerta": 66.0,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 13,
+      "ra": "Santa Maria",
+      "regiao_saude": "SUL",
+      "ibeu_2024_geral": 0.573,
+      "ibeu_2024_d2_ambientais": 0.514,
+      "incidencia_regiao_saude_2026_100k": 194.4,
+      "escore_alerta": 63.9,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 33,
+      "ra": "Arniqueira",
+      "regiao_saude": "SUDOESTE",
+      "ibeu_2024_geral": 0.644,
+      "ibeu_2024_d2_ambientais": 0.462,
+      "incidencia_regiao_saude_2026_100k": 134.6,
+      "escore_alerta": 62.2,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 14,
+      "ra": "São Sebastião",
+      "regiao_saude": "LESTE",
+      "ibeu_2024_geral": 0.515,
+      "ibeu_2024_d2_ambientais": 0.636,
+      "incidencia_regiao_saude_2026_100k": 193.6,
+      "escore_alerta": 61.8,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 15,
+      "ra": "Recanto das Emas",
+      "regiao_saude": "SUDOESTE",
+      "ibeu_2024_geral": 0.598,
+      "ibeu_2024_d2_ambientais": 0.504,
+      "incidencia_regiao_saude_2026_100k": 134.6,
+      "escore_alerta": 61.8,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 4,
+      "ra": "Brazlândia",
+      "regiao_saude": "OESTE",
+      "ibeu_2024_geral": 0.594,
+      "ibeu_2024_d2_ambientais": 0.573,
+      "incidencia_regiao_saude_2026_100k": 161.6,
+      "escore_alerta": 61.2,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 28,
+      "ra": "Itapoã",
+      "regiao_saude": "LESTE",
+      "ibeu_2024_geral": 0.664,
+      "ibeu_2024_d2_ambientais": 0.58,
+      "incidencia_regiao_saude_2026_100k": 193.6,
+      "escore_alerta": 61.2,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 31,
+      "ra": "Fercal",
+      "regiao_saude": "NORTE",
+      "ibeu_2024_geral": 0.503,
+      "ibeu_2024_d2_ambientais": 0.633,
+      "incidencia_regiao_saude_2026_100k": 161.0,
+      "escore_alerta": 60.9,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 6,
+      "ra": "Planaltina",
+      "regiao_saude": "NORTE",
+      "ibeu_2024_geral": 0.613,
+      "ibeu_2024_d2_ambientais": 0.58,
+      "incidencia_regiao_saude_2026_100k": 161.0,
+      "escore_alerta": 60.8,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 9,
+      "ra": "Ceilândia",
+      "regiao_saude": "OESTE",
+      "ibeu_2024_geral": 0.696,
+      "ibeu_2024_d2_ambientais": 0.561,
+      "incidencia_regiao_saude_2026_100k": 161.6,
+      "escore_alerta": 60.2,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 7,
+      "ra": "Paranoá",
+      "regiao_saude": "LESTE",
+      "ibeu_2024_geral": 0.685,
+      "ibeu_2024_d2_ambientais": 0.634,
+      "incidencia_regiao_saude_2026_100k": 193.6,
+      "escore_alerta": 59.7,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 12,
+      "ra": "Samambaia",
+      "regiao_saude": "SUDOESTE",
+      "ibeu_2024_geral": 0.659,
+      "ibeu_2024_d2_ambientais": 0.624,
+      "incidencia_regiao_saude_2026_100k": 134.6,
+      "escore_alerta": 58.3,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 26,
+      "ra": "Sobradinho II",
+      "regiao_saude": "NORTE",
+      "ibeu_2024_geral": 0.675,
+      "ibeu_2024_d2_ambientais": 0.658,
+      "incidencia_regiao_saude_2026_100k": 161.0,
+      "escore_alerta": 58.2,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 2,
+      "ra": "Gama",
+      "regiao_saude": "SUL",
+      "ibeu_2024_geral": 0.707,
+      "ibeu_2024_d2_ambientais": 0.695,
+      "incidencia_regiao_saude_2026_100k": 194.4,
+      "escore_alerta": 58.1,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 29,
+      "ra": "SIA",
+      "regiao_saude": "CENTRO-SUL",
+      "ibeu_2024_geral": 0.471,
+      "ibeu_2024_d2_ambientais": 0.685,
+      "incidencia_regiao_saude_2026_100k": 89.8,
+      "escore_alerta": 57.7,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 30,
+      "ra": "Vicente Pires",
+      "regiao_saude": "SUDOESTE",
+      "ibeu_2024_geral": 0.606,
+      "ibeu_2024_d2_ambientais": 0.703,
+      "incidencia_regiao_saude_2026_100k": 134.6,
+      "escore_alerta": 57.2,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 21,
+      "ra": "Riacho Fundo II",
+      "regiao_saude": "CENTRO-SUL",
+      "ibeu_2024_geral": 0.675,
+      "ibeu_2024_d2_ambientais": 0.604,
+      "incidencia_regiao_saude_2026_100k": 89.8,
+      "escore_alerta": 57.1,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 17,
+      "ra": "Riacho Fundo",
+      "regiao_saude": "CENTRO-SUL",
+      "ibeu_2024_geral": 0.732,
+      "ibeu_2024_d2_ambientais": 0.59,
+      "incidencia_regiao_saude_2026_100k": 89.8,
+      "escore_alerta": 56.7,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 5,
+      "ra": "Sobradinho",
+      "regiao_saude": "NORTE",
+      "ibeu_2024_geral": 0.754,
+      "ibeu_2024_d2_ambientais": 0.719,
+      "incidencia_regiao_saude_2026_100k": 161.0,
+      "escore_alerta": 55.9,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 8,
+      "ra": "Núcleo Bandeirante",
+      "regiao_saude": "CENTRO-SUL",
+      "ibeu_2024_geral": 0.741,
+      "ibeu_2024_d2_ambientais": 0.661,
+      "incidencia_regiao_saude_2026_100k": 89.8,
+      "escore_alerta": 55.0,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 23,
+      "ra": "Varjão",
+      "regiao_saude": "CENTRAL",
+      "ibeu_2024_geral": 0.721,
+      "ibeu_2024_d2_ambientais": 0.65,
+      "incidencia_regiao_saude_2026_100k": 69.3,
+      "escore_alerta": 54.8,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 27,
+      "ra": "Jardim Botânico",
+      "regiao_saude": "LESTE",
+      "ibeu_2024_geral": 0.805,
+      "ibeu_2024_d2_ambientais": 0.827,
+      "incidencia_regiao_saude_2026_100k": 193.6,
+      "escore_alerta": 53.9,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 10,
+      "ra": "Guará",
+      "regiao_saude": "CENTRO-SUL",
+      "ibeu_2024_geral": 0.809,
+      "ibeu_2024_d2_ambientais": 0.679,
+      "incidencia_regiao_saude_2026_100k": 89.8,
+      "escore_alerta": 53.7,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 3,
+      "ra": "Taguatinga",
+      "regiao_saude": "SUDOESTE",
+      "ibeu_2024_geral": 0.764,
+      "ibeu_2024_d2_ambientais": 0.774,
+      "incidencia_regiao_saude_2026_100k": 134.6,
+      "escore_alerta": 53.6,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 20,
+      "ra": "Águas Claras",
+      "regiao_saude": "SUDOESTE",
+      "ibeu_2024_geral": 0.877,
+      "ibeu_2024_d2_ambientais": 0.806,
+      "incidencia_regiao_saude_2026_100k": 134.6,
+      "escore_alerta": 51.5,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 19,
+      "ra": "Candangolândia",
+      "regiao_saude": "CENTRO-SUL",
+      "ibeu_2024_geral": 0.763,
+      "ibeu_2024_d2_ambientais": 0.811,
+      "incidencia_regiao_saude_2026_100k": 89.8,
+      "escore_alerta": 51.3,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 24,
+      "ra": "Park Way",
+      "regiao_saude": "CENTRO-SUL",
+      "ibeu_2024_geral": 0.796,
+      "ibeu_2024_d2_ambientais": 0.793,
+      "incidencia_regiao_saude_2026_100k": 89.8,
+      "escore_alerta": 51.3,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 11,
+      "ra": "Cruzeiro",
+      "regiao_saude": "CENTRAL",
+      "ibeu_2024_geral": 0.861,
+      "ibeu_2024_d2_ambientais": 0.737,
+      "incidencia_regiao_saude_2026_100k": 69.3,
+      "escore_alerta": 51.1,
+      "nivel_alerta": "ATENCAO"
+    },
+    {
+      "codigo": 1,
+      "ra": "Plano Piloto",
+      "regiao_saude": "CENTRAL",
+      "ibeu_2024_geral": 0.906,
+      "ibeu_2024_d2_ambientais": 0.772,
+      "incidencia_regiao_saude_2026_100k": 69.3,
+      "escore_alerta": 49.7,
+      "nivel_alerta": "VIGILANCIA"
+    },
+    {
+      "codigo": 16,
+      "ra": "Lago Sul",
+      "regiao_saude": "CENTRAL",
+      "ibeu_2024_geral": 0.906,
+      "ibeu_2024_d2_ambientais": 0.858,
+      "incidencia_regiao_saude_2026_100k": 69.3,
+      "escore_alerta": 47.8,
+      "nivel_alerta": "VIGILANCIA"
+    },
+    {
+      "codigo": 18,
+      "ra": "Lago Norte",
+      "regiao_saude": "CENTRAL",
+      "ibeu_2024_geral": 0.842,
+      "ibeu_2024_d2_ambientais": 0.915,
+      "incidencia_regiao_saude_2026_100k": 69.3,
+      "escore_alerta": 47.3,
+      "nivel_alerta": "VIGILANCIA"
+    },
+    {
+      "codigo": 22,
+      "ra": "Sudoeste e Octogonal",
+      "regiao_saude": "CENTRAL",
+      "ibeu_2024_geral": 0.945,
+      "ibeu_2024_d2_ambientais": 0.907,
+      "incidencia_regiao_saude_2026_100k": 69.3,
+      "escore_alerta": 46.2,
+      "nivel_alerta": "VIGILANCIA"
+    }
+  ]
+}
