@@ -1,0 +1,26 @@
+﻿name: Atualizacao Semanal SAU-Dengue DF
+
+on:
+  schedule:
+    - cron: "0 9 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar-dados:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas pdfplumber beautifulsoup4
+      - run: python atualizar_dados_sau_dengue.py --out-dir public
+      - run: |
+          git config user.name "SAU-Dengue Bot"
+          git config user.email "bot@sau-dengue-df.local"
+          git add public/dados_sau_dengue_df.json public/clima_diario_a001.json
+          git diff --staged --quiet || git commit -m "chore: atualizacao semanal automatica ($(date +'%Y-%m-%d'))"
+          git push
