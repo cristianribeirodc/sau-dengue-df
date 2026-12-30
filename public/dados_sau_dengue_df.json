@@ -1,6 +1,6 @@
 {
-  "atualizado_em": "2026-12-29",
-  "atualizacao_clima_em": "2026-12-29",
+  "atualizado_em": "2026-12-30",
+  "atualizacao_clima_em": "2026-12-30",
   "atualizacao_dengue_em": "2026-12-29",
   "ibeu_versao": {
     "fonte": "DEPAT/IPEDF Codeplan (junho de 2026)",
@@ -10,7 +10,7 @@
   },
   "clima_a001": {
     "fonte": "Open-Meteo ERA5/Archive + Forecast (coordenadas INMET A001: -15.7894, -47.9258; contingencia automatica por indisponibilidade/token da API INMET)",
-    "periodo": "2007-01-01 a 2026-12-29",
+    "periodo": "2007-01-01 a 2026-12-30",
     "arquivo_serie_diaria": "clima_diario_a001.json",
     "inmet_status": {
       "estacao": "A001",
@@ -22,28 +22,28 @@
       "fonte": "INMET apiprevmet3 (5300108)",
       "dias": [
         {
-          "data": "29/12/2026",
-          "temp_min_c": 21.0,
-          "temp_max_c": 32.0,
-          "umidade_min_pct": 30.0,
-          "umidade_max_pct": 78.0,
-          "resumo": "Poucas nuvens"
-        },
-        {
           "data": "30/12/2026",
           "temp_min_c": 20.0,
-          "temp_max_c": 31.0,
-          "umidade_min_pct": 35.0,
-          "umidade_max_pct": 80.0,
+          "temp_max_c": 32.0,
+          "umidade_min_pct": 30.0,
+          "umidade_max_pct": 75.0,
           "resumo": "Poucas nuvens"
         },
         {
           "data": "31/12/2026",
           "temp_min_c": 21.0,
-          "temp_max_c": 32.0,
+          "temp_max_c": 30.0,
+          "umidade_min_pct": 40.0,
+          "umidade_max_pct": 70.0,
+          "resumo": "Muitas nuvens"
+        },
+        {
+          "data": "01/01/2027",
+          "temp_min_c": 21.0,
+          "temp_max_c": 31.0,
           "umidade_min_pct": 30.0,
           "umidade_max_pct": 80.0,
-          "resumo": "Muitas nuvens"
+          "resumo": "Poucas nuvens"
         }
       ]
     },
@@ -57,10 +57,10 @@
       "anomalia_ur_min_pp": 3.48
     },
     "ultimos_28_dias": {
-      "tmin_media_c": 19.71,
-      "tmax_media_c": 28.76,
-      "ur_media_pct": 69.0,
-      "chuva_acumulada_mm": 100.3
+      "tmin_media_c": 19.72,
+      "tmax_media_c": 28.81,
+      "ur_media_pct": 68.79,
+      "chuva_acumulada_mm": 100.4
     },
     "serie_primavera_son": [
       {
