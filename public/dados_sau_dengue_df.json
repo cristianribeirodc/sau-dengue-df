@@ -1,7 +1,7 @@
 {
-  "atualizado_em": "2026-12-30",
-  "atualizacao_clima_em": "2026-12-30",
-  "atualizacao_dengue_em": "2026-12-29",
+  "atualizado_em": "2026-12-31",
+  "atualizacao_clima_em": "2026-12-31",
+  "atualizacao_dengue_em": "2026-12-31",
   "ibeu_versao": {
     "fonte": "DEPAT/IPEDF Codeplan (junho de 2026)",
     "base": "PDAD-A 2024",
@@ -10,7 +10,7 @@
   },
   "clima_a001": {
     "fonte": "Open-Meteo ERA5/Archive + Forecast (coordenadas INMET A001: -15.7894, -47.9258; contingencia automatica por indisponibilidade/token da API INMET)",
-    "periodo": "2007-01-01 a 2026-12-30",
+    "periodo": "2007-01-01 a 2026-12-31",
     "arquivo_serie_diaria": "clima_diario_a001.json",
     "inmet_status": {
       "estacao": "A001",
@@ -22,28 +22,28 @@
       "fonte": "INMET apiprevmet3 (5300108)",
       "dias": [
         {
-          "data": "30/12/2026",
-          "temp_min_c": 20.0,
-          "temp_max_c": 32.0,
-          "umidade_min_pct": 30.0,
-          "umidade_max_pct": 75.0,
-          "resumo": "Poucas nuvens"
-        },
-        {
           "data": "31/12/2026",
-          "temp_min_c": 21.0,
+          "temp_min_c": 22.0,
           "temp_max_c": 30.0,
-          "umidade_min_pct": 40.0,
-          "umidade_max_pct": 70.0,
+          "umidade_min_pct": 45.0,
+          "umidade_max_pct": 75.0,
           "resumo": "Muitas nuvens"
         },
         {
           "data": "01/01/2027",
-          "temp_min_c": 21.0,
-          "temp_max_c": 31.0,
-          "umidade_min_pct": 30.0,
+          "temp_min_c": 20.0,
+          "temp_max_c": 30.0,
+          "umidade_min_pct": 35.0,
           "umidade_max_pct": 80.0,
-          "resumo": "Poucas nuvens"
+          "resumo": "Claro"
+        },
+        {
+          "data": "02/01/2027",
+          "temp_min_c": 20.0,
+          "temp_max_c": 30.0,
+          "umidade_min_pct": 40.0,
+          "umidade_max_pct": 70.0,
+          "resumo": "Muitas nuvens com pancadas de chuva e trovoadas"
         }
       ]
     },
@@ -57,10 +57,10 @@
       "anomalia_ur_min_pp": 3.48
     },
     "ultimos_28_dias": {
-      "tmin_media_c": 19.72,
-      "tmax_media_c": 28.81,
-      "ur_media_pct": 68.79,
-      "chuva_acumulada_mm": 100.4
+      "tmin_media_c": 19.68,
+      "tmax_media_c": 28.88,
+      "ur_media_pct": 68.61,
+      "chuva_acumulada_mm": 111.0
     },
     "serie_primavera_son": [
       {
@@ -254,15 +254,6 @@
     }
   },
   "infodengue_ultimas_52_se": [
-    {
-      "se": 202552,
-      "casos_notificados": 258,
-      "casos_estimados": 258.0,
-      "incidencia_100k": 8.83,
-      "nivel_alerta_infodengue": 2,
-      "receptividade_climatica": 1,
-      "rt": 0.8
-    },
     {
       "se": 202553,
       "casos_notificados": 305,
@@ -517,9 +508,9 @@
     },
     {
       "se": 202628,
-      "casos_notificados": 232,
-      "casos_estimados": 232.0,
-      "incidencia_100k": 7.94,
+      "casos_notificados": 233,
+      "casos_estimados": 233.0,
+      "incidencia_100k": 7.97,
       "nivel_alerta_infodengue": 1,
       "receptividade_climatica": 0,
       "rt": 0.77
@@ -644,8 +635,8 @@
     {
       "se": 202642,
       "casos_notificados": 279,
-      "casos_estimados": 280.0,
-      "incidencia_100k": 9.58,
+      "casos_estimados": 279.0,
+      "incidencia_100k": 9.54,
       "nivel_alerta_infodengue": 1,
       "receptividade_climatica": 0,
       "rt": 1.13
@@ -653,15 +644,15 @@
     {
       "se": 202643,
       "casos_notificados": 284,
-      "casos_estimados": 286.0,
-      "incidencia_100k": 9.78,
+      "casos_estimados": 285.0,
+      "incidencia_100k": 9.75,
       "nivel_alerta_infodengue": 1,
       "receptividade_climatica": 1,
       "rt": 1.09
     },
     {
       "se": 202644,
-      "casos_notificados": 372,
+      "casos_notificados": 374,
       "casos_estimados": 376.0,
       "incidencia_100k": 12.86,
       "nivel_alerta_infodengue": 1,
@@ -670,16 +661,16 @@
     },
     {
       "se": 202645,
-      "casos_notificados": 322,
-      "casos_estimados": 329.0,
-      "incidencia_100k": 11.25,
+      "casos_notificados": 330,
+      "casos_estimados": 335.0,
+      "incidencia_100k": 11.46,
       "nivel_alerta_infodengue": 2,
       "receptividade_climatica": 1,
-      "rt": 1.07
+      "rt": 1.1
     },
     {
       "se": 202646,
-      "casos_notificados": 400,
+      "casos_notificados": 403,
       "casos_estimados": 412.0,
       "incidencia_100k": 14.09,
       "nivel_alerta_infodengue": 2,
@@ -688,39 +679,48 @@
     },
     {
       "se": 202647,
-      "casos_notificados": 379,
-      "casos_estimados": 398.0,
-      "incidencia_100k": 13.61,
+      "casos_notificados": 386,
+      "casos_estimados": 400.0,
+      "incidencia_100k": 13.68,
       "nivel_alerta_infodengue": 2,
       "receptividade_climatica": 1,
-      "rt": 1.11
+      "rt": 1.1
     },
     {
       "se": 202648,
-      "casos_notificados": 533,
+      "casos_notificados": 541,
       "casos_estimados": 563.0,
       "incidencia_100k": 19.26,
       "nivel_alerta_infodengue": 2,
       "receptividade_climatica": 1,
-      "rt": 1.44
+      "rt": 1.43
     },
     {
       "se": 202649,
-      "casos_notificados": 532,
-      "casos_estimados": 588.0,
-      "incidencia_100k": 20.11,
+      "casos_notificados": 558,
+      "casos_estimados": 592.0,
+      "incidencia_100k": 20.25,
       "nivel_alerta_infodengue": 2,
       "receptividade_climatica": 1,
       "rt": 1.32
     },
     {
       "se": 202650,
-      "casos_notificados": 295,
-      "casos_estimados": 619.5,
-      "incidencia_100k": 21.19,
+      "casos_notificados": 543,
+      "casos_estimados": 605.0,
+      "incidencia_100k": 20.7,
       "nivel_alerta_infodengue": 3,
       "receptividade_climatica": 1,
-      "rt": 1.19
+      "rt": 1.16
+    },
+    {
+      "se": 202651,
+      "casos_notificados": 220,
+      "casos_estimados": 573.0,
+      "incidencia_100k": 19.6,
+      "nivel_alerta_infodengue": 1,
+      "receptividade_climatica": 0,
+      "rt": 1.0
     }
   ],
   "alertas_por_ra": [
