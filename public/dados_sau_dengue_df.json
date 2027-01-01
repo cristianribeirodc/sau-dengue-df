@@ -1,6 +1,6 @@
 {
-  "atualizado_em": "2026-12-31",
-  "atualizacao_clima_em": "2026-12-31",
+  "atualizado_em": "2027-01-01",
+  "atualizacao_clima_em": "2027-01-01",
   "atualizacao_dengue_em": "2026-12-31",
   "ibeu_versao": {
     "fonte": "DEPAT/IPEDF Codeplan (junho de 2026)",
@@ -10,7 +10,7 @@
   },
   "clima_a001": {
     "fonte": "Open-Meteo ERA5/Archive + Forecast (coordenadas INMET A001: -15.7894, -47.9258; contingencia automatica por indisponibilidade/token da API INMET)",
-    "periodo": "2007-01-01 a 2026-12-31",
+    "periodo": "2007-01-01 a 2027-01-01",
     "arquivo_serie_diaria": "clima_diario_a001.json",
     "inmet_status": {
       "estacao": "A001",
@@ -22,16 +22,8 @@
       "fonte": "INMET apiprevmet3 (5300108)",
       "dias": [
         {
-          "data": "31/12/2026",
-          "temp_min_c": 22.0,
-          "temp_max_c": 30.0,
-          "umidade_min_pct": 45.0,
-          "umidade_max_pct": 75.0,
-          "resumo": "Muitas nuvens"
-        },
-        {
           "data": "01/01/2027",
-          "temp_min_c": 20.0,
+          "temp_min_c": 19.0,
           "temp_max_c": 30.0,
           "umidade_min_pct": 35.0,
           "umidade_max_pct": 80.0,
@@ -42,7 +34,15 @@
           "temp_min_c": 20.0,
           "temp_max_c": 30.0,
           "umidade_min_pct": 40.0,
-          "umidade_max_pct": 70.0,
+          "umidade_max_pct": 80.0,
+          "resumo": "Muitas nuvens"
+        },
+        {
+          "data": "03/01/2027",
+          "temp_min_c": 19.0,
+          "temp_max_c": 27.0,
+          "umidade_min_pct": 50.0,
+          "umidade_max_pct": 80.0,
           "resumo": "Muitas nuvens com pancadas de chuva e trovoadas"
         }
       ]
@@ -57,10 +57,10 @@
       "anomalia_ur_min_pp": 3.48
     },
     "ultimos_28_dias": {
-      "tmin_media_c": 19.68,
-      "tmax_media_c": 28.88,
-      "ur_media_pct": 68.61,
-      "chuva_acumulada_mm": 111.0
+      "tmin_media_c": 19.75,
+      "tmax_media_c": 28.84,
+      "ur_media_pct": 68.43,
+      "chuva_acumulada_mm": 94.6
     },
     "serie_primavera_son": [
       {
